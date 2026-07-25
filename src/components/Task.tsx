@@ -1,4 +1,4 @@
-import {useRef, useState} from "react";
+import {memo, useRef, useState} from "react";
 
 interface TaskProps {
     children: string,
@@ -11,7 +11,7 @@ const Task = ({children, remove, position, edit}: TaskProps) => {
     const [isEditing, setIsEditing] = useState(false);
     const textId = useRef<HTMLTextAreaElement>(null);
 
-    console.log(`Task rendered: ${children}`);
+    console.log(`Task rendered: ${children}, position: ${position}`);
 
     const handleClickEdit = () => {
         setIsEditing(true);
@@ -29,7 +29,7 @@ const Task = ({children, remove, position, edit}: TaskProps) => {
     if (isEditing) {
         return (
             <div className={'box'}>
-                <textarea ref={textId}>{children}</textarea>
+                <textarea ref={textId} defaultValue={children}></textarea>
                 <button onClick={handleClickSave} className={'btn success'}>Save</button>
             </div>
         )
@@ -44,4 +44,4 @@ const Task = ({children, remove, position, edit}: TaskProps) => {
     }
 }
 
-export default Task
+export default memo(Task)

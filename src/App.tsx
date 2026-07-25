@@ -1,5 +1,5 @@
 import './App.css'
-import {useState} from "react";
+import {useCallback, useState} from "react";
 import Task from "./components/Task.tsx";
 
 function App() {
@@ -7,21 +7,19 @@ function App() {
 
     console.log(`App rendered`);
 
-    const deleteTask = (index: number) => {
-        const tasksCopy = [...tasks];
-        tasksCopy.splice(index, 1);
-        setTasks(tasksCopy);
-    }
+    const deleteTask = useCallback((index: number) => setTasks(prevState => prevState.filter((_, i) => i !== index)), [])
 
     const addTask = () => {
-        setTasks([...tasks, 'New task']);
+        setTasks(prevState => [...prevState, 'New task']);
     }
 
-    const editTask = (index: number, value: string) => {
-        const tasksCopy = [...tasks];
-        tasksCopy[index] = value;
-        setTasks(tasksCopy);
-    }
+    const editTask = useCallback((index: number, value: string) => {
+        setTasks(prevState => {
+            const tasksCopy = [...prevState];
+            tasksCopy[index] = value;
+            return tasksCopy;
+        });
+    }, [])
 
     return (
         <div className={'field'}>
